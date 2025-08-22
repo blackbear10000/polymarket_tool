@@ -91,6 +91,63 @@ USE_PROXY=false
 npm run build
 ```
 
+### 服务器部署
+
+#### 方式一：使用部署脚本（推荐）
+
+```bash
+# 给脚本执行权限
+chmod +x deploy-server.sh
+
+# 运行部署脚本
+./deploy-server.sh
+```
+
+#### 方式二：手动部署
+
+1. **配置环境变量**
+```bash
+# 复制环境变量示例文件
+cp env.example .env.production
+
+# 编辑配置文件，设置正确的API地址
+# VITE_API_BASE_URL=http://your-server-ip:3001/api
+```
+
+2. **构建和部署**
+```bash
+# 安装依赖
+npm install
+cd server && npm install && cd ..
+
+# 构建前端
+npm run build
+
+# 启动后端
+cd server
+nohup node index.js > ../logs/backend.log 2>&1 &
+
+# 启动前端（使用serve）
+nohup npx serve -s dist -l 3000 > logs/frontend.log 2>&1 &
+```
+
+#### 服务器访问地址
+
+- **前端应用**：http://your-server-ip:3000
+- **后端API**：http://your-server-ip:3001
+- **健康检查**：http://your-server-ip:3001/api/health
+
+#### 环境变量配置
+
+创建 `.env.production` 文件：
+
+```bash
+# 生产环境配置
+VITE_API_BASE_URL=http://your-server-ip:3001/api
+```
+
+**注意**：将 `your-server-ip` 替换为实际的服务器IP地址。
+
 ## 使用说明
 
 1. **设置筛选条件**：

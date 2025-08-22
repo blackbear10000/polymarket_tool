@@ -11,5 +11,9 @@ export default defineConfig({
   build: {
     outDir: 'dist',
     sourcemap: true
+  },
+  define: {
+    // 确保环境变量在构建时可用
+    'process.env': {}
   }
 })

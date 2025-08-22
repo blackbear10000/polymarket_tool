@@ -1,7 +1,7 @@
 import axios from 'axios';
 import { Market, FilterOptions } from '../types/market';
 
-const API_BASE_URL = 'http://localhost:3001/api';
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:3001/api';
 
 export const fetchMarkets = async (options: FilterOptions): Promise<Market[]> => {
   try {
